@@ -1,17 +1,12 @@
 import { Link } from "react-router-dom";
-import { Car } from "lucide-react";
+import Logo from "@/components/Logo";
 
 export default function Footer() {
   return (
     <footer className="mt-16 border-t border-border bg-card">
       <div className="container grid gap-8 py-10 md:grid-cols-3">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
-              <Car className="h-4 w-4" />
-            </span>
-            <span className="font-bold">UF Auto</span>
-          </div>
+          <Logo className="h-10 w-auto text-foreground" />
           <p className="mt-3 text-sm text-muted-foreground">
             Your trusted marketplace for new & used cars and quality auto parts.
           </p>

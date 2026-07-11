@@ -1,0 +1,25 @@
+<svg width="640" height="200" viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(120,100)">
+    <circle cx="0" cy="0" r="58" fill="#c0392b"/>
+    <g transform="translate(0,2) scale(0.56)">
+      <path d="M-58,10
+        C-58,10 -54,-16 -38,-20
+        C-24,-24 -6,-24 8,-24
+        C24,-24 40,-18 54,-6
+        L70,-2
+        C76,0 78,4 78,9
+        C78,13 75,15 70,15
+        L-70,15
+        C-75,15 -78,13 -78,9
+        C-78,10 -77,10 -76,10 Z" fill="#1a1a1a"/>
+      <path d="M-40,-6 C-32,-18 -20,-22 -6,-22 L-6,-6 Z" fill="#c0392b"/>
+      <path d="M0,-22 C14,-22 26,-18 38,-8 L0,-8 Z" fill="#c0392b"/>
+      <circle cx="-42" cy="17" r="16" fill="#1a1a1a" stroke="#c0392b" stroke-width="3"/>
+      <circle cx="46" cy="17" r="16" fill="#1a1a1a" stroke="#c0392b" stroke-width="3"/>
+    </g>
+  </g>
+
+  <text x="230" y="88" font-family="Arial Black, Arial, sans-serif" font-size="42" font-weight="800" fill="#1a1a1a">UF <tspan fill="#c0392b">AUTO</tspan></text>
+  <line x1="232" y1="108" x2="560" y2="108" stroke="#c0392b" stroke-width="2"/>
+  <text x="232" y="138" font-family="Arial, sans-serif" font-size="15" letter-spacing="7" fill="#1a1a1a">CARS &amp; PARTS</text>
+</svg>

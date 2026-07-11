@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import api from "@/lib/api";
+import { DEMO_AUTH, demoLogin, demoRegister } from "@/lib/demoAuth";
 
 const AuthContext = createContext(null);
 
@@ -25,12 +26,23 @@ export function AuthProvider({ children }) {
   };
 
   const login = async (email, password) => {
+    // Demo mode: skip the backend entirely (see @/lib/demoAuth)
+    if (DEMO_AUTH) {
+      const data = await demoLogin(email, password);
+      persist(data);
+      return data;
+    }
     const { data } = await api.post("/auth/login", { email, password });
     persist(data);
     return data;
   };
 
   const register = async (payload) => {
+    if (DEMO_AUTH) {
+      const data = await demoRegister(payload);
+      persist(data);
+      return data;
+    }
     const { data } = await api.post("/auth/register", payload);
     persist(data);
     return data;

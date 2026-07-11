@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Car, Menu, X, LogOut, LayoutDashboard, ShieldCheck } from "lucide-react";
+import { Menu, X, LogOut, LayoutDashboard, ShieldCheck } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
+import Logo from "@/components/Logo";
 
 export default function Navbar() {
   const { user, isAuthenticated, isSeller, isAdmin, logout } = useAuth();
@@ -17,10 +18,16 @@ export default function Navbar() {
 
   const navLinks = (
     <>
-      <Link to="/cars" className="text-sm font-medium hover:text-primary" onClick={() => setOpen(false)}>
+      <Link to="/" className="text-base font-medium hover:text-primary" onClick={() => setOpen(false)}>
+        Home
+      </Link>
+      <Link to="/explore" className="text-base font-medium hover:text-primary" onClick={() => setOpen(false)}>
+        Explore
+      </Link>
+      <Link to="/cars" className="text-base font-medium hover:text-primary" onClick={() => setOpen(false)}>
         Cars
       </Link>
-      <Link to="/parts" className="text-sm font-medium hover:text-primary" onClick={() => setOpen(false)}>
+      <Link to="/parts" className="text-base font-medium hover:text-primary" onClick={() => setOpen(false)}>
         Parts
       </Link>
     </>
@@ -28,30 +35,25 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur">
-      <div className="container flex h-16 items-center justify-between">
+      <div className="container flex h-20 items-center justify-between">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <Car className="h-5 w-5" />
-          </span>
-          <span className="text-lg font-bold tracking-tight">
-            UF Auto<span className="text-primary"> .</span>
-          </span>
+        <Link to="/" className="flex items-center" onClick={() => setOpen(false)}>
+          <Logo className="h-12 w-auto text-foreground" />
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-6 md:flex">{navLinks}</nav>
+        <nav className="hidden items-center gap-8 md:flex">{navLinks}</nav>
 
         <div className="hidden items-center gap-2 md:flex">
           {isSeller && (
-            <Button asChild variant="ghost" size="sm">
+            <Button asChild variant="ghost">
               <Link to="/dashboard">
                 <LayoutDashboard className="h-4 w-4" /> Dashboard
               </Link>
             </Button>
           )}
           {isAdmin && (
-            <Button asChild variant="ghost" size="sm">
+            <Button asChild variant="ghost">
               <Link to="/admin">
                 <ShieldCheck className="h-4 w-4" /> Admin
               </Link>
@@ -59,17 +61,17 @@ export default function Navbar() {
           )}
           {isAuthenticated ? (
             <>
-              <span className="text-sm text-muted-foreground">Hi, {user.name.split(" ")[0]}</span>
-              <Button variant="outline" size="sm" onClick={handleLogout}>
+              <span className="text-base text-muted-foreground">Hi, {user.name.split(" ")[0]}</span>
+              <Button variant="outline" onClick={handleLogout}>
                 <LogOut className="h-4 w-4" /> Logout
               </Button>
             </>
           ) : (
             <>
-              <Button asChild variant="ghost" size="sm">
+              <Button asChild variant="ghost">
                 <Link to="/login">Login</Link>
               </Button>
-              <Button asChild size="sm">
+              <Button asChild>
                 <Link to="/register">Sign up</Link>
               </Button>
             </>

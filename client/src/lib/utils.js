@@ -24,3 +24,14 @@ export function formatPrice(value) {
  */
 export const PLACEHOLDER_IMG =
   "https://placehold.co/800x600/1f2937/94a3b8?text=No+Image";
+
+/**
+ * onError handler for <img>: swap in the placeholder if the source fails to
+ * load (e.g. a demo photo URL is unreachable). Prevents broken-image icons.
+ */
+export function imgFallback(e) {
+  if (e.currentTarget.src !== PLACEHOLDER_IMG) {
+    e.currentTarget.src = PLACEHOLDER_IMG;
+  }
+  e.currentTarget.onerror = null;
+}

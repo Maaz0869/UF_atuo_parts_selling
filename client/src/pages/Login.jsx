@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import { DEMO_AUTH } from "@/lib/demoAuth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -22,8 +23,16 @@ export default function Login() {
     setError("");
     setLoading(true);
     try {
-      await login(form.email, form.password);
-      navigate(from, { replace: true });
+      const user = await login(form.email, form.password);
+      // If the user came from a protected page, send them back there.
+      // Otherwise route by role: buyers → Explore, sellers → dashboard, admins → admin.
+      let dest = from;
+      if (from === "/") {
+        if (user.role === "admin") dest = "/admin";
+        else if (user.role === "seller") dest = "/dashboard";
+        else dest = "/explore";
+      }
+      navigate(dest, { replace: true });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -39,6 +48,15 @@ export default function Login() {
           <p className="text-sm text-muted-foreground">Login to your UF Auto account</p>
         </CardHeader>
         <CardContent>
+          {DEMO_AUTH && (
+            <div className="mb-4 rounded-md border border-amber-300 bg-amber-50 p-3 text-xs text-amber-800">
+              <p className="font-medium">Demo mode — no backend needed</p>
+              <p className="mt-1">
+                Login with any email + password. Use <code>admin@demo.com</code> for admin,{" "}
+                <code>seller@demo.com</code> for seller, anything else for buyer.
+              </p>
+            </div>
+          )}
           <form onSubmit={submit} className="space-y-4">
             <ErrorBanner message={error} />
             <div className="space-y-1.5">

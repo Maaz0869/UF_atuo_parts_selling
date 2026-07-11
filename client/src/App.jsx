@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import ProtectedRoute from "@/components/ProtectedRoute";
 
 import Home from "@/pages/Home";
+import Explore from "@/pages/Explore";
 import Cars from "@/pages/Cars";
 import CarDetail from "@/pages/CarDetail";
 import Parts from "@/pages/Parts";
@@ -11,6 +12,8 @@ import PartDetail from "@/pages/PartDetail";
 import Login from "@/pages/Login";
 import Register from "@/pages/Register";
 import Dashboard from "@/pages/Dashboard";
+import SellerProfile from "@/pages/SellerProfile";
+import SellerReports from "@/pages/SellerReports";
 import ListingForm from "@/pages/ListingForm";
 import AdminDashboard from "@/pages/AdminDashboard";
 import NotFound from "@/pages/NotFound";
@@ -22,6 +25,7 @@ export default function App() {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/explore" element={<Explore />} />
           <Route path="/cars" element={<Cars />} />
           <Route path="/cars/:id" element={<CarDetail />} />
           <Route path="/parts" element={<Parts />} />
@@ -35,6 +39,22 @@ export default function App() {
             element={
               <ProtectedRoute role="seller">
                 <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/dashboard/profile"
+            element={
+              <ProtectedRoute role="seller">
+                <SellerProfile />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/dashboard/reports"
+            element={
+              <ProtectedRoute role="seller">
+                <SellerReports />
               </ProtectedRoute>
             }
           />

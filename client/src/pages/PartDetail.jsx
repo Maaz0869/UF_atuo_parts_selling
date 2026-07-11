@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, Package, Tag, Mail, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, Package, Tag, CheckCircle2 } from "lucide-react";
 import api from "@/lib/api";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/feedback";
-import { formatPrice, PLACEHOLDER_IMG } from "@/lib/utils";
+import SellerContact from "@/components/SellerContact";
+import { formatPrice, PLACEHOLDER_IMG, imgFallback } from "@/lib/utils";
 
 export default function PartDetail() {
   const { id } = useParams();
@@ -44,13 +45,13 @@ export default function PartDetail() {
       <div className="mt-4 grid gap-8 lg:grid-cols-2">
         <div>
           <div className="aspect-[4/3] overflow-hidden rounded-lg border border-border bg-muted">
-            <img src={images[active].url} alt={part.name} className="h-full w-full object-cover" />
+            <img src={images[active].url} alt={part.name} onError={imgFallback} className="h-full w-full object-cover" />
           </div>
           {images.length > 1 && (
             <div className="mt-3 flex gap-2 overflow-x-auto">
               {images.map((img, i) => (
                 <button key={i} onClick={() => setActive(i)} className={`h-20 w-24 shrink-0 overflow-hidden rounded-md border-2 ${i === active ? "border-primary" : "border-transparent"}`}>
-                  <img src={img.url} alt="" className="h-full w-full object-cover" />
+                  <img src={img.url} alt="" onError={imgFallback} className="h-full w-full object-cover" />
                 </button>
               ))}
             </div>
@@ -90,21 +91,7 @@ export default function PartDetail() {
             </div>
           )}
 
-          <div className="mt-6 rounded-lg border border-border bg-card p-5">
-            <h2 className="font-semibold">Order or Inquire</h2>
-            <p className="mt-1 text-sm text-muted-foreground">Seller: {part.sellerId?.name || "UF Auto Seller"}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Button disabled={!inStock} asChild={inStock}>
-                {inStock ? (
-                  <a href={`mailto:${part.sellerId?.email || "sales@ufauto.com"}?subject=Order: ${encodeURIComponent(part.name)}`}>
-                    <Mail className="h-4 w-4" /> Buy / Inquire
-                  </a>
-                ) : (
-                  <span>Out of stock</span>
-                )}
-              </Button>
-            </div>
-          </div>
+          <SellerContact seller={part.sellerId} subject={`Order: ${part.name}`} />
         </div>
       </div>
     </div>

@@ -62,7 +62,7 @@ export default function Parts() {
 
   return (
     <div className="container py-8">
-      <h1 className="text-3xl font-bold">Auto Parts</h1>
+      <h1 className="text-3xl font-bold text-gradient-gold w-fit">Auto Parts</h1>
       <p className="mt-1 text-muted-foreground">{data.total} parts available</p>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[260px_1fr]">

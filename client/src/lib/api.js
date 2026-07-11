@@ -1,4 +1,6 @@
 import axios from "axios";
+import { DEMO_AUTH } from "@/lib/demoAuth";
+import demoAdapter from "@/lib/demoApi";
 
 /**
  * Central axios instance. Uses VITE_API_URL when set, otherwise the
@@ -7,6 +9,12 @@ import axios from "axios";
 const api = axios.create({
   baseURL: (import.meta.env.VITE_API_URL || "") + "/api",
 });
+
+// In demo mode, serve every request from the in-memory store (no backend).
+// Remove/disable by setting VITE_DEMO_AUTH=false in client/.env.
+if (DEMO_AUTH) {
+  api.defaults.adapter = demoAdapter;
+}
 
 // Attach the JWT (if any) to every request
 api.interceptors.request.use((config) => {

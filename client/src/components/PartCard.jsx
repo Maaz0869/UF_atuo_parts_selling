@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Package, Tag } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { formatPrice, PLACEHOLDER_IMG } from "@/lib/utils";
+import { formatPrice, PLACEHOLDER_IMG, imgFallback } from "@/lib/utils";
 
 export default function PartCard({ part }) {
   const img = part.images?.[0]?.url || PLACEHOLDER_IMG;
@@ -10,12 +10,13 @@ export default function PartCard({ part }) {
 
   return (
     <Link to={`/parts/${part._id}`} className="group">
-      <Card className="overflow-hidden transition-all hover:border-primary/60 hover:shadow-lg hover:shadow-primary/5">
+      <Card className="overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-primary/70 hover:shadow-xl hover:shadow-primary/20">
         <div className="relative aspect-[4/3] overflow-hidden bg-muted">
           <img
             src={img}
             alt={part.name}
             loading="lazy"
+            onError={imgFallback}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
           <Badge
@@ -24,6 +25,11 @@ export default function PartCard({ part }) {
           >
             {part.condition}
           </Badge>
+          {part.sold && (
+            <span className="absolute right-3 top-3 rounded-md bg-destructive px-2 py-0.5 text-xs font-bold uppercase text-destructive-foreground">
+              Sold
+            </span>
+          )}
         </div>
         <CardContent className="p-4">
           <p className="flex items-center gap-1 text-xs uppercase tracking-wide text-muted-foreground">

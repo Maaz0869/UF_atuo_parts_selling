@@ -63,7 +63,7 @@ export default function Cars() {
 
   return (
     <div className="container py-8">
-      <h1 className="text-3xl font-bold">Cars</h1>
+      <h1 className="text-3xl font-bold text-gradient-gold w-fit">Cars</h1>
       <p className="mt-1 text-muted-foreground">{data.total} vehicles available</p>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[260px_1fr]">

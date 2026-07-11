@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Car as CarIcon, Wrench, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, Car as CarIcon, Wrench, ShieldCheck, Truck, Tag, CreditCard, Headphones } from "lucide-react";
 import api from "@/lib/api";
 import SearchBar from "@/components/SearchBar";
 import CarCard from "@/components/CarCard";
@@ -28,14 +28,20 @@ export default function Home() {
 
   return (
     <div>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-secondary/40 to-background">
-        <div className="container py-20 text-center">
+      {/* Hero — full-bleed showroom photo with content overlaid on top */}
+      <section className="relative overflow-hidden border-b border-border">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url(/hero-uf-cars.webp)" }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/80 to-background" />
+
+        <div className="container relative py-24 text-center">
           <span className="inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1 text-xs font-medium text-primary">
             New & Used · Cars & Parts
           </span>
           <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-bold tracking-tight md:text-6xl">
-            Find your next ride and the parts to keep it running
+            Find your next ride and the <span className="text-gradient-gold">parts to keep it running</span>
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
             UF Auto is your one-stop marketplace for quality vehicles and genuine auto parts.
@@ -43,13 +49,30 @@ export default function Home() {
           <div className="mt-8 flex justify-center">
             <SearchBar />
           </div>
-          <div className="mt-6 flex justify-center gap-3">
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg">
-              <Link to="/cars">Browse Cars <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/explore">Explore Marketplace <ArrowRight className="h-4 w-4" /></Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link to="/cars">Browse Cars</Link>
             </Button>
             <Button asChild size="lg" variant="outline">
               <Link to="/parts">Shop Parts</Link>
             </Button>
+          </div>
+
+          {/* Quick stats */}
+          <div className="mx-auto mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-border/60 pt-8">
+            {[
+              { value: "500+", label: "Vehicles" },
+              { value: "2,000+", label: "Parts" },
+              { value: "50+", label: "Verified Sellers" },
+            ].map((s) => (
+              <div key={s.label}>
+                <p className="text-2xl font-bold text-primary">{s.value}</p>
+                <p className="text-xs text-muted-foreground">{s.label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -92,6 +115,63 @@ export default function Home() {
           </Section>
         </>
       )}
+
+      {/* About / Services */}
+      <section className="border-t border-border bg-card/40">
+        <div className="container py-16">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="text-sm font-semibold uppercase tracking-wide text-primary">
+              What we offer
+            </span>
+            <h2 className="mx-auto mt-2 w-fit text-3xl font-bold text-gradient-gold">Everything automotive, in one place</h2>
+            <p className="mt-3 text-muted-foreground">
+              UF Auto makes it simple to buy, sell, and maintain your vehicle. From quality new
+              &amp; used cars to genuine spare parts, we connect you with trusted, verified sellers —
+              backed by honest service every step of the way.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { icon: CarIcon, title: "Buy Cars", desc: "Browse hundreds of new & used cars from verified sellers, with detailed specs and photos." },
+              { icon: Tag, title: "Sell Your Car", desc: "List your vehicle in minutes and reach thousands of ready buyers across the country." },
+              { icon: Wrench, title: "Genuine Parts", desc: "Quality OEM & aftermarket parts for every make and model, at fair prices." },
+              { icon: CreditCard, title: "Financing & Trade-in", desc: "Flexible finance options and easy trade-ins to get you on the road faster." },
+              { icon: Truck, title: "Nationwide Delivery", desc: "We arrange safe delivery of cars and parts right to your doorstep." },
+              { icon: Headphones, title: "Dedicated Support", desc: "Our friendly team is here to help you 7 days a week — before and after your purchase." },
+            ].map(({ icon: Icon, title, desc }) => (
+              <div
+                key={title}
+                className="rounded-xl border border-border bg-card p-6 transition-all hover:border-primary/60 hover:shadow-lg hover:shadow-primary/5"
+              >
+                <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary text-primary">
+                  <Icon className="h-6 w-6" />
+                </span>
+                <h3 className="mt-4 text-lg font-semibold">{title}</h3>
+                <p className="mt-1.5 text-sm text-muted-foreground">{desc}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* CTA */}
+          <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-xl border border-primary/30 bg-primary/10 p-8 text-center sm:flex-row sm:text-left">
+            <div>
+              <h3 className="text-xl font-bold">Ready to find your next car?</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Explore the marketplace or list your own vehicle today.
+              </p>
+            </div>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Button asChild size="lg">
+                <Link to="/explore">Explore Marketplace <ArrowRight className="h-4 w-4" /></Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link to="/register">Sell With Us</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
